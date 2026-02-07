@@ -1,24 +1,17 @@
-# --- BEGIN robust import header ---
-import sys, pathlib
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-# --- END robust import header ---
-
 import json
 from typing import Any, Dict, List, Optional, Union, TypeAlias
 
+import unicodedata
 from mcp.server import Server
 import mcp.types as types
 
-import unicodedata
 
 from mcp.server.models import InitializationOptions
 from mcp.server import NotificationOptions
 
 # absolute imports from this project
-from src.client import MLITClient
-from src.schemas import (
+from .client import MLITClient
+from .schemas import (
     SearchBase, SearchByRect, SearchByPoint, SearchByAttr,
     GetDataParams, GetMunicipalitiesParams,
     GetAllDataInput,
@@ -30,8 +23,8 @@ from src.schemas import (
     ThumbnailURLsInput, ThumbnailRef,
     NormalizeCodesInput, 
 )
-from src.config import load_settings
-from src.utils import logger, new_request_id, Timer
+from .config import load_settings
+from .utils import logger, new_request_id, Timer
 
 from mcp.server.stdio import stdio_server
 import anyio
@@ -1136,7 +1129,7 @@ async def _auto_normalize_region_args(arguments: dict, client: MLITClient) -> di
                 need_norm = True
 
     if need_norm:
-        from src.schemas import NormalizeCodesInput
+        from .schemas import NormalizeCodesInput
         res = await client.normalize_codes(NormalizeCodesInput(
             prefecture=pref_raw if isinstance(pref_raw, str) else None,
             municipality=muni_raw if isinstance(muni_raw, str) else None,
